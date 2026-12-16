@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>안쌤의 친절한 화학대회 교실 · 29초 소개 영상</title>
+<meta name="description" content="한국중학생화학대회 기출 채점부터 손글씨 풀이, 분자 모형과 나만의 오답 노트까지 만나 보세요.">
+<meta property="og:title" content="안쌤의 친절한 화학대회 교실"><meta property="og:type" content="video.other">
+<meta property="og:description" content="기출문제, 자꾸 같은 데서 틀린다면? 안쌤이랑 한 줄씩 짚어 보자.">
+<meta property="og:image" content="https://docssam1.github.io/anssaem-chemistry-film/wide.jpg">
+<meta property="og:url" content="https://docssam1.github.io/anssaem-chemistry-film/">
+<meta name="theme-color" content="#fff8f4">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;color:#29233d;background:radial-gradient(ellipse at top left,#ffe2ec,transparent 68%),linear-gradient(145deg,#fffaf6 53%,#e5f6ff);min-height:100vh;letter-spacing:-.04em}main{margin:auto;width:min(93%,1120px);padding:clamp(18px,4vh,50px) 0 16px}
+header,nav,aside,header div{display:flex;align-items:center;flex-wrap:wrap}header,aside{justify-content:space-between;gap:15px}header{margin-bottom:22px}header div{gap:12px}h1{font-size:clamp(19px,3vw,29px);font-weight:880;letter-spacing:-.064em;margin:0}svg{width:40px;height:39px}nav{gap:4px;border-radius:28px;background:white;padding:5px}button,a{border:0;color:inherit;font:inherit;font-weight:700;letter-spacing:-.04em;background:none;cursor:pointer;text-decoration:none}button{padding:10px 22px;border-radius:23px;font-size:15px}button[aria-pressed=true]{background:#2a2641;color:white}button:hover,a:hover{color:#c22363}
+video{display:block;width:100%;aspect-ratio:16/9;box-shadow:0 24px 72px #7036451c,0 5px 18px #522f4f0d;border-radius:22px;background:#2a223b;max-height:75svh;object-fit:contain}
+section{margin:0 auto;width:min(100%,133.33svh)}section.vertical{width:min(100%,42.1875svh)}.vertical video{aspect-ratio:9/16}
+aside{margin:18px 0;font-size:15px}a{padding:10px 16px;border-radius:25px;background:white;white-space:nowrap;color:#a42454}p{margin:0;color:#635e70;font-size:13px;line-height:1.65;word-break:keep-all}
+@media(max-width:660px){header{margin-bottom:13px;gap:10px;justify-content:center}header div{gap:6px}header svg{width:32px}main{padding-top:15px}video{border-radius:16px}button{font-size:14px;padding:7px 18px}aside{font-size:14px;margin:12px 0;justify-content:center;gap:10px}a{padding:8px 12px}p{text-align:center}}
+</style></head>
+<body><main><header><div><svg viewBox="0 0 46 44" aria-hidden="true" fill="#cc2757"><path d="M7 31 19 10 38 24" fill="none" stroke="#cc2757" stroke-width="6"/><circle cx="7" cy="31" r="7"/><circle cx="19" cy="10" r="9"/><circle cx="38" cy="24" r="7"/></svg><h1>안쌤의 친절한 화학대회 교실</h1></div><nav aria-label="영상 선택"><button id="wide">가로 영상</button><button id="shorts">세로 영상</button></nav></header>
+<section><video controls playsinline preload="metadata" poster="wide.jpg" aria-label="화학대회 교실 소개 영상"><track kind="captions" src="ko.vtt" srclang="ko" label="한국어"></video></section>
+<aside><b>한국중학생화학대회 대비 &nbsp; · &nbsp; 29초</b><a id="download" href="wide.mp4" download>영상 저장 ↓</a></aside>
+<p>안쌤의 동의를 받아 AI로 합성한 목소리를 사용했습니다.</p>
+<noscript><a href="wide.mp4">가로 영상</a><a href="shorts.mp4">세로 영상</a></noscript>
+<script>
+const video=document.querySelector('video'),box=document.querySelector('section'),file=document.querySelector('#download'),options=['wide','shorts'];
+function choose(id){
+ if(video.dataset.view===id)return;
+ const t=video.currentTime,play=!video.paused;
+ for(const key of options)document.getElementById(key).setAttribute('aria-pressed',String(id===key));
+ box.classList.toggle('vertical',id==='shorts');video.dataset.view=id;video.poster=id+'.jpg';video.src=id+'.mp4';file.href=id+'.mp4';file.download='안쌤-화학대회-'+(id==='wide'?'가로':'세로')+'.mp4';
+ if(t>0&&!video.ended)video.currentTime=t;if(play)video.play().catch(()=>{});
+}
+function route(){const hash=location.hash.slice(1);choose(options.includes(hash)?hash:(matchMedia('(orientation: portrait)').matches?'shorts':'wide'))}
+for(const key of options)document.getElementById(key).onclick=()=>{location.hash=key};addEventListener('hashchange',route);route();
+</script></main></body></html>
