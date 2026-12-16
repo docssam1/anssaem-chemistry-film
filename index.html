@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>안쌤의 친절한 화학대회 교실 · 29초 소개 영상</title>
+<title>안쌤의 친절한 화학대회 교실 · 41초 소개 영상</title>
 <meta name="description" content="한국중학생화학대회 기출 채점부터 손글씨 풀이, 분자 모형과 나만의 오답 노트까지 만나 보세요.">
 <meta property="og:title" content="안쌤의 친절한 화학대회 교실"><meta property="og:type" content="video.other">
 <meta property="og:description" content="기출문제, 자꾸 같은 데서 틀린다면? 안쌤이랑 한 줄씩 짚어 보자.">
@@ -17,9 +17,9 @@ aside{margin:18px 0;font-size:15px}a{padding:10px 16px;border-radius:25px;backgr
 @media(max-width:660px){header{margin-bottom:13px;gap:10px;justify-content:center}header div{gap:6px}header svg{width:32px}main{padding-top:15px}video{border-radius:16px}button{font-size:14px;padding:7px 18px}aside{font-size:14px;margin:12px 0;justify-content:center;gap:10px}a{padding:8px 12px}p{text-align:center}}
 </style></head>
 <body><main><header><div><svg viewBox="0 0 46 44" aria-hidden="true" fill="#cc2757"><path d="M7 31 19 10 38 24" fill="none" stroke="#cc2757" stroke-width="6"/><circle cx="7" cy="31" r="7"/><circle cx="19" cy="10" r="9"/><circle cx="38" cy="24" r="7"/></svg><h1>안쌤의 친절한 화학대회 교실</h1></div><nav aria-label="영상 선택"><button id="wide">가로 영상</button><button id="shorts">세로 영상</button></nav></header>
-<section><video controls playsinline preload="metadata" poster="wide.jpg" aria-label="화학대회 교실 소개 영상"><track kind="captions" src="ko.vtt" srclang="ko" label="한국어"></video></section>
-<aside><b>한국중학생화학대회 대비 &nbsp; · &nbsp; 29초</b><a id="download" href="wide.mp4" download>영상 저장 ↓</a></aside>
-<p>안쌤의 동의를 받아 AI로 합성한 목소리를 사용했습니다.</p>
+<section><video controls playsinline preload="metadata" poster="wide.jpg" aria-label="화학대회 교실 소개 영상"><track kind="captions" src="ko.vtt?v=2" srclang="ko" label="한국어"></video></section>
+<aside><b>한국중학생화학대회 대비 &nbsp; · &nbsp; 41초</b><a id="download" href="wide.mp4" download>영상 저장 ↓</a></aside>
+<p><a href="https://docssam1.github.io/anssaem-chemistry/" style="display:inline-block;margin:0 12px 8px 0;background:#a42454;color:white;font-size:15px">화학대회 교실에서 공부하기 →</a> 안쌤의 동의를 받아 AI로 합성한 목소리를 사용했습니다.</p>
 <noscript><a href="wide.mp4">가로 영상</a><a href="shorts.mp4">세로 영상</a></noscript>
 <script>
 const video=document.querySelector('video'),box=document.querySelector('section'),file=document.querySelector('#download'),options=['wide','shorts'];
@@ -27,7 +27,7 @@ function choose(id){
  if(video.dataset.view===id)return;
  const t=video.currentTime,play=!video.paused;
  for(const key of options)document.getElementById(key).setAttribute('aria-pressed',String(id===key));
- box.classList.toggle('vertical',id==='shorts');video.dataset.view=id;video.poster=id+'.jpg';video.src=id+'.mp4';file.href=id+'.mp4';file.download='안쌤-화학대회-'+(id==='wide'?'가로':'세로')+'.mp4';
+ box.classList.toggle('vertical',id==='shorts');video.dataset.view=id;video.poster=id+'.jpg?v=2';video.src=id+'.mp4?v=2';file.href=id+'.mp4?v=2';file.download='안쌤-화학대회-'+(id==='wide'?'가로':'세로')+'.mp4';
  if(t>0&&!video.ended)video.currentTime=t;if(play)video.play().catch(()=>{});
 }
 function route(){const hash=location.hash.slice(1);choose(options.includes(hash)?hash:(matchMedia('(orientation: portrait)').matches?'shorts':'wide'))}
